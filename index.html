@@ -1,0 +1,207 @@
+
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>منيو مطعم دكا مسالا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; 
+      --card:#0b1220;
+      --accent:#ffb400; 
+      --muted:#9aa4b2;
+      --glass: rgba(255,255,255,0.03);
+      font-family: 'Cairo', sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,var(--bg), #07101a);color:#e6eef8;min-height:100vh}
+    .container{max-width:1100px;margin:32px auto;padding:20px}
+
+    header{display:flex;gap:18px;align-items:center}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo svg{width:64px;height:64px}
+    h1{margin:0;font-size:1.6rem}
+    .tag{color:var(--muted);font-size:0.95rem}
+
+    .topbar{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+    .desc{background:var(--glass);padding:12px;border-radius:12px;color:var(--muted);max-width:70%}
+    .contacts{display:flex;gap:8px;align-items:center}
+    .pill{background:rgba(255,255,255,0.06);padding:8px 12px;border-radius:999px;font-weight:600}
+
+    nav{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap}
+    nav button{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:8px 12px;border-radius:8px;color:var(--muted);cursor:pointer}
+    nav button.active{border-color:var(--accent);color:var(--accent)}
+
+    .menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:22px}
+    .section{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-radius:14px;padding:14px}
+    .section h2{margin:0 0 12px 0;color:var(--accent)}
+    .item{display:flex;gap:12px;align-items:flex-start;padding:10px 6px;border-top:1px dashed rgba(255,255,255,0.05)}
+    .item:first-of-type{border-top:0}
+    .item img{width:72px;height:72px;border-radius:10px;object-fit:cover}
+    .item-content{flex:1}
+    .item .name{font-weight:600}
+    .item .desc{color:var(--muted);font-size:0.9rem;margin-top:4px}
+    .price{font-weight:700;min-width:72px;text-align:left;align-self:center}
+
+    footer{margin-top:28px;padding:14px;text-align:center;color:var(--muted);font-size:0.95rem}
+
+    @media (max-width:600px){
+      header{flex-direction:column;align-items:flex-start}
+      .desc{max-width:100%}
+      .pill{font-size:0.9rem}
+      .item{flex-direction:column;align-items:flex-start}
+      .item img{width:100%;height:150px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="g" x1="0" x2="1">
+              <stop offset="0" stop-color="#ffb400" />
+              <stop offset="1" stop-color="#ff6b00" />
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="30" fill="#08121a" stroke="url(#g)" stroke-width="2" />
+          <path d="M20 34c4-6 12-10 18-8 6 2 8 8 4 14s-18 10-24 4 2-8 2-10z" fill="url(#g)"/>
+          <path d="M30 18c2 6 0 10-4 14" stroke="#fff" stroke-opacity="0.06" stroke-width="1.2" fill="none" />
+        </svg>
+        <div>
+          <h1>مطعم  دكا مسالا</h1>
+          <div class="tag">نكهات أصيلة — توابل طازجة — توصيل سريع</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="topbar">
+      <p class="desc">استمتع بأشهى الأطباق الهندية والباكستانية المحضّرة ببهارات أصلية وطرق طهي منزلية.</p>
+      <div class="contacts">
+        <div class="pill">📍نجران حي الفهد</div>
+        <div class="pill">📞 0552338390 </div>
+      </div>
+    </div>
+<!--
+    <nav>
+      <button class="active" onclick="scrollToSection('chicken')">دجاج</button>
+      <button class="active" onclick="scrollToSection('seafood')">مأكولات بحرية</button>
+      <button class="active" onclick="scrollToSection('soups')">الشوربات</button>
+      <button class="active" onclick="scrollToSection('pasta')">المكرونة</button>
+      <button class="active" onclick="scrollToSection('rice')">الأرز</button>
+      <button class="active" onclick="scrollToSection('starters')">المقبلات</button>
+      <button class="active" onclick="scrollToSection('sandwiches')">السندوتشات</button>
+      <button class="active" onclick="scrollToSection('drinks')">المشروبات</button>
+    </nav>
+-->
+    <main class="menu-grid">
+      <!-- Chicken -->
+      <section id="chicken" class="section">
+        <h2>أطباق الدجاج</h2>
+        <div class="item"><img src="images\دجاج زبدة.jpg"><div class="item-content"><div class="name">دجاج زبده</div></div><div class="price">32 ر.س</div></div>
+        <div class="item"><img src="images\دجاج 65 بدون مرق.jpg"><div class="item-content"><div class="name">دجاج داري 65</div></div><div class="price">35 ر.س</div></div>
+        <div class="item"><img src="images\دجاج داري 65 مرق.jpg"><div class="item-content"><div class="name">دجاج داري مرق 65</div></div><div class="price">33 ر.س</div></div>
+        <div class="item"><img src="images\تكامسالا.jpg"><div class="item-content"><div class="name">تكا مسالا</div></div><div class="price">35 ر.س</div></div>
+        <div class="item"><img src="images\كاري مسالا.jpg"><div class="item-content"><div class="name">كاري مسالا</div></div><div class="price">32 ر.س</div></div>
+        <div class="item"><img src="images\تكا مشوي 2.jpg"><div class="item-content"><div class="name">تكا مشوي</div></div><div class="price">30 ر.س</div></div>
+        <div class="item"><img src="images\دجاج تندوري.jpg"><div class="item-content"><div class="name">دجاج تندوري</div></div><div class="price">35 ر.س</div></div>
+        <div class="item"><img src="images\صاج زبدة بكستاني.jpeg"><div class="item-content"><div class="name">صاج زبدة باكستاني </div></div><div class="price">32 ر.س</div></div>
+         <div class="item"><img src="images\مسحب بكستاني.jpg"><div class="item-content"><div class="name">مسحب دجاج باكستاني</div></div><div class="price">35 ر.س</div></div>
+          <div class="item"><img src="images\مفافادجاج بكستاني.jpeg"><div class="item-content"><div class="name">مقلقل دجاج باكستاني</div></div><div class="price">35 ر.س</div></div>
+           <div class="item"><img src="images\دجاج مشوريا.jpg"><div class="item-content"><div class="name">منشوري دجاج</div></div><div class="price">34 ر.س</div></div>
+            <div class="item"><img src="images\تشلي شكن.jpg"><div class="item-content"><div class="name">تشيلي شكن</div></div><div class="price">29 ر.س</div></div>
+             <div class="item"><img src="images\دجاج مقلاي.jpg"><div class="item-content"><div class="name">دجاج مقلاي</div></div><div class="price">29 ر.س</div></div>
+              <div class="item"><img src="images\برياني و دجاج برياني.jpg"><div class="item-content"><div class="name">دجاج برياني</div></div><div class="price">44 ر.س</div></div>
+               <div class="item"><img src="images\دجاج لولي بوب.jpg"><div class="item-content"><div class="name">دجاج لولي بوب</div></div><div class="price">28 ر.س</div></div>
+                <div class="item"><img src="images\كلاي تشيكن.jpg"><div class="item-content"><div class="name">كلاي تشيكن</div></div><div class="price">33 ر.س</div></div>
+                 <div class="item"><img src="images\مد ستيك.jpg"><div class="item-content"><div class="name">مد ستيك</div></div><div class="price">37 ر.س</div></div>
+                 <div class="item"><img src="images\جلفيريز.jpg"><div class="item-content"><div class="name">جليفريزي </div></div><div class="price">34 ر.س</div></div>
+                 <div class="item"><img src="images\زربيان برياني.jpg"><div class="item-content"><div class="name">زربيان برياني </div></div><div class="price">40 ر.س</div></div>
+                 <div class="item"><img src="images\تكا مشوي.jpg"><div class="item-content"><div class="name">مشويات تكا</div></div><div class="price">29 ر.س</div></div>
+                 <div class="item"><img src="images\اوصال دجاج.jpg"><div class="item-content"><div class="name">اوصال دجاج </div></div><div class="price">32 ر.س</div></div>
+                 <div class="item"><img src="images\كباب دجاج.jpg"><div class="item-content"><div class="name">كباب دجاج</div></div><div class="price">29 ر.س</div></div>
+      </section>
+
+      <!-- Seafood -->
+      <section id="seafood" class="section">
+        <h2>مأكولات بحرية</h2>
+        <div class="item"><img src="images\مسالا ربيان.jpg"><div class="item-content"><div class="name">ربيان مسالا</div></div><div class="price">42 ر.س</div></div>
+        <div class="item"><img src="images\ربيان تشيلي.jpg"><div class="item-content"><div class="name">ربيان تشيلي</div></div><div class="price">40 ر.س</div></div>
+        <div class="item"><img src="images\برياني سمك.jpg"><div class="item-content"><div class="name">سمك مشوي</div></div><div class="price">40 ر.س</div></div>
+        <div class="item"><img src="images\ابلو سمك.jpg"><div class="item-content"><div class="name">ابلو سمك </div></div><div class="price">35 ر.س</div></div>
+         <div class="item"><img src="images\شوربة ربيان.jpg"><div class="item-content"><div class="name">ربيان منشوليا</div></div><div class="price">40 ر.س</div></div>
+          <div class="item"><img src="images\ربيان مقللي.jpg"><div class="item-content"><div class="name">ربيان مقلي</div></div><div class="price">40 ر.س</div></div>
+           <div class="item"><img src="images\ربيان تمبور.jpg"><div class="item-content"><div class="name">ربيان تمبورا</div></div><div class="price">40 ر.س</div></div>
+            <div class="item"><img src="images\سمك تشلي.jpg"><div class="item-content"><div class="name">سمك تشيلي </div></div><div class="price">33 ر.س</div></div>
+             <div class="item"><img src="images\سمك مشوي.jpg"><div class="item-content"><div class="name">سمك برياني</div></div><div class="price">35 ر.س</div></div>
+      </section>
+
+      <!-- Soups -->
+      <section id="soups" class="section">
+        <h2>الشوربات</h2>
+        <div class="item"><img src="images\شوربة خضار.jpg"><div class="item-content"><div class="name">شربة خضار</div></div><div class="price">20 ر.س</div></div>
+        <div class="item"><img src="images\شوربة دجاج.jpg"><div class="item-content"><div class="name">شربة دجاج</div></div><div class="price">20 ر.س</div></div>
+        <div class="item"><img src="images\شوربة ربيان.jpg"><div class="item-content"><div class="name">شربة ربيان</div></div><div class="price">25 ر.س</div></div>
+      </section>
+
+      <!-- Pasta -->
+      <section id="pasta" class="section">
+        <h2>المكرونة</h2>
+        <div class="item"><img src="images\مكرونية ربيان.jpg"><div class="item-content"><div class="name">مكرونة ربيان</div></div><div class="price">34 ر.س</div></div>
+        <div class="item"><img src="images\مكرونية دجاج.jpg"><div class="item-content"><div class="name">مكرونة دجاج</div></div><div class="price">29 ر.س</div></div>
+        <div class="item"><img src="images\مكرونية خضار.jpg"><div class="item-content"><div class="name">مكرونة خضار</div></div><div class="price">22 ر.س</div></div>
+      </section>
+
+      <!-- Rice -->
+      <section id="rice" class="section">
+        <h2>الأرز</h2>
+        <div class="item"><img src="images\رز ابيض.jpg"><div class="item-content"><div class="name">رز ابيض</div></div><div class="price">10 ر.س</div></div>
+        <div class="item"><img src="images\رز ابيض.jpg"><div class="item-content"><div class="name">رز بشاور</div></div><div class="price">10 ر.س</div></div>
+        <div class="item"><img src="images\برياني و دجاج برياني.jpg"><div class="item-content"><div class="name">رز برياني</div></div><div class="price">14 ر.س</div></div>
+      </section>
+
+      <!-- Starters -->
+      <section id="starters" class="section">
+        <h2>المقبلات</h2>
+        <div class="item"><img src="images\سمبوسة جبن  (4).jpg"><div class="item-content"><div class="name">سمبوسة جبن</div></div><div class="price">10 ر.س</div></div>
+        <div class="item"><img src="images/سمبوسة جبن  (4).jpg"><div class="item-content"><div class="name">سمبوسة دجاج</div></div><div class="price">10 ر.س</div></div>
+        <div class="item"><img src="images\بطاطس.jpg"><div class="item-content"><div class="name">بطاطس مقلي</div></div><div class="price">8 ر.س</div></div>
+        <div class="item"><img src="images\ChatGPT Image 24 سبتمبر 2025، 01_27_36 ص.png"><div class="item-content"><div class="name">فرايز تكا دجاج</div></div><div class="price">18 ر.س</div></div>
+        <div class="item"><img src="images\5798481612726453338_121.jpg"><div class="item-content"><div class="name">سلطة زبادي</div></div><div class="price">5 ر.س</div></div>
+      </section>
+
+      <!-- Sandwiches -->
+      <section id="sandwiches" class="section">
+        <h2>السندوتشات</h2>
+        <div class="item"><img src="images\سندوتش اوصال (2).jpg"><div class="item-content"><div class="name">سندوتش تكا مشوي</div></div><div class="price">12 ر.س</div></div>
+        <div class="item"><img src="images\سندوتش اوصال (2).jpg"><div class="item-content"><div class="name">سندوتش سمك مشوي</div></div><div class="price">15 ر.س</div></div>
+        <div class="item"><img src="images\سندوتش اوصال (2).jpg"><div class="item-content"><div class="name">سندوتش كباب دجاج</div></div><div class="price">14 ر.س</div></div>
+        <div class="item"><img src="images\سندوتش اوصال (2).jpg"><div class="item-content"><div class="name">سندوتش اوصال دجاج</div></div><div class="price">14 ر.س</div></div>
+        <div class="item"><img src="images\برجر دجاج.jpg"><div class="item-content"><div class="name">تشيكن برجر</div></div><div class="price">15 ر.س</div></div>
+      </section>
+
+      <!-- Drinks -->
+      <section id="drinks" class="section">
+        <h2>المشروبات</h2>
+        <div class="item"><img src="images\5798481612726453337_121.jpg"><div class="item-content"><div class="name">بيبسي</div></div><div class="price">3 ر.س</div></div>
+        <div class="item"><img src="images\سفنب.jpg"><div class="item-content"><div class="name">سفن اب</div></div><div class="price">3 ر.س</div></div>
+        <div class="item"><img src="images\مرندا برتقال.jpeg"><div class="item-content"><div class="name">مرند برتقال</div></div><div class="price">3 ر.س</div></div>
+        <div class="item"><img src="images\كولا.jpeg"><div class="item-content"><div class="name">كولا</div></div><div class="price">3 ر.س</div></div>
+        <div class="item"><img src="images\5798481612726453336_121.jpg"><div class="item-content"><div class="name">لبن</div></div><div class="price">2 ر.س</div></div>
+      </section>
+
+
+      <!--  
+      ننصميم وتنفيذ مطور صفحات انترنت   VIPK63
+      يمكنك تواصل معنا عبر روابط تالية 
+      https://wa.me/message/A22ZJQQTMTC4F1
+      https://t.me/VIPk63
+      https://x.com/vip453086925213?t=whnU1dNaMB2xVyLBO-nTwA&s=09
+      شكرا  لكم دكا مسالا 
+      -->
